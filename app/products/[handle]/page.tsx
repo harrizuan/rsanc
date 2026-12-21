@@ -1,0 +1,189 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  PRODUCTS,
+  colourways,
+  formatPrice,
+  getCategory,
+  getProduct,
+  pairsWith,
+  productTitle,
+} from "@/lib/catalog";
+import { SITE, absoluteUrl } from "@/lib/site";
+import { Breadcrumbs } from "../../components/breadcrumbs";
+import { JsonLd } from "../../components/json-ld";
+import { ProductGrid } from "../../components/product-card";
+import { BuyPanel } from "./buy-panel";
+import { Gallery } from "./gallery";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return PRODUCTS.map((p) => ({ handle: p.handle }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/products/[handle]">): Promise<Metadata> {
+  const { handle } = await params;
+  const p = getProduct(handle);
+  if (!p) return {};
+  const title = `${productTitle(p)} | ${formatPrice(p.price)}`;
+  const description = `${p.summary} ${formatPrice(p.price)}, made in Malaysia. Order on WhatsApp.`;
+  const url = `/products/${p.handle}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url,
+      images: p.images.map((img) => ({ url: img.src, width: 500, height: 500, alt: img.alt })),
+    },
+    twitter: { card: "summary_large_image", title, description, images: [p.images[0].src] },
+    other: {
+      "product:price:amount": String(p.price),
+      "product:price:currency": SITE.currency,
+      "product:availability": p.inStock ? "in stock" : "out of stock",
+      "product:brand": SITE.name,
+    },
+  };
+}
+
+export default async function ProductPage({ params }: PageProps<"/products/[handle]">) {
+  const { handle } = await params;
+  const product = getProduct(handle);
+  if (!product) notFound();
+
+  const category = getCategory(product.category);
+  const url = absoluteUrl(`/products/${product.handle}`);
+  const options = colourways(product);
+
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${url}#product`,
+    name: productTitle(product),
+    description: product.summary,
+    sku: product.handle,
+    brand: { "@type": "Brand", name: SITE.name },
+    color: product.colour,
+    category: category.name,
+    material: product.category === "t-shirts" ? "Cotton" : undefined,
+    image: product.images.map((img) => absoluteUrl(img.src)),
+    url,
+    offers: {
+      "@type": "Offer",
+      url,
+      price: product.price.toFixed(2),
+      priceCurrency: SITE.currency,
+      availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@id": absoluteUrl("/#store") },
+      areaServed: "MY",
+    },
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl px-5 pt-8 md:px-8">
+      <JsonLd data={productLd} />
+      <Breadcrumbs
+        items={[
+          { name: category.name, href: `/${category.slug}` },
+          { name: productTitle(product), href: `/products/${product.handle}` },
+        ]}
+      />
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14">
+        <Gallery images={product.images} />
+
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Link href={`/${category.slug}`} className="text-sm text-haze hover:text-bone">
+            {product.drop} {category.name.toLowerCase()}
+          </Link>
+          <h1 className="mt-2 font-display text-5xl uppercase leading-[0.95] md:text-6xl">
+            {product.name}
+            <span className="mt-1 block text-haze">{product.colour}</span>
+          </h1>
+          <p className="mt-5 text-2xl font-medium">{formatPrice(product.price)}</p>
+          <p className="mt-5 leading-relaxed text-haze">{product.summary}</p>
+
+          {options.length > 1 && (
+            <fieldset className="mt-8">
+              <legend className="mb-3 text-sm text-haze">
+                Colour: <span className="text-bone">{product.colour}</span>
+              </legend>
+              <div className="flex gap-3">
+                {options.map((o) => {
+                  const current = o.handle === product.handle;
+                  return (
+                    <Link
+                      key={o.handle}
+                      href={`/products/${o.handle}`}
+                      aria-current={current ? "page" : undefined}
+                      aria-label={`${o.colour}${current ? " (selected)" : ""}`}
+                      className={`flex h-12 items-center gap-3 border px-4 text-sm transition-colors ${
+                        current ? "border-neon text-bone" : "border-line text-haze hover:border-bone hover:text-bone"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`size-4 rounded-full border border-bone/40 ${o.colour === "Black" ? "bg-ink" : "bg-bone"}`}
+                      />
+                      {o.colour}
+                    </Link>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )}
+
+          <BuyPanel
+            sizes={product.sizes}
+            defaultSize={product.defaultSize}
+            inStock={product.inStock}
+            messageParts={{
+              colour: product.colour.toLowerCase(),
+              noun: category.noun,
+              drop: product.drop,
+              price: formatPrice(product.price),
+              url,
+            }}
+            stickyLabel={`${productTitle(product)}, ${formatPrice(product.price)}`}
+          />
+
+          <div className="mt-10 border-t border-line pt-6">
+            <h2 className="text-sm font-medium">Details</h2>
+            <ul className="mt-3 space-y-2 text-haze">
+              {product.details.map((d) => (
+                <li key={d} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 bg-neon" />
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-8 border-t border-line pt-6 text-sm leading-relaxed text-haze">
+            <h2 className="font-medium text-bone">Ordering and delivery</h2>
+            <p className="mt-3">
+              Tapping the button opens WhatsApp with your order written out. We confirm stock, payment and delivery to
+              your address in the chat. Nothing is charged on this website.{" "}
+              <Link href="/faq" className="text-bone underline underline-offset-4 hover:text-neon">
+                Read the FAQ
+              </Link>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="pairs" className="mt-24">
+        <h2 id="pairs" className="mb-8 font-display text-4xl uppercase md:text-5xl">
+          Complete the fit
+        </h2>
+        <ProductGrid products={pairsWith(product)} />
+      </section>
+    </div>
+  );
+}

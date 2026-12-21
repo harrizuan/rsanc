@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RSANC DEADZ
 
-## Getting Started
+Storefront for RSANC DEADZ, streetwear from Malaysia. Live at https://rsancdeadz.com.
+Next.js (App Router), Tailwind CSS v4, fully static. Orders go through WhatsApp.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+|---|---|
+| Brand settings: WhatsApp number, Instagram, domain, SEO keywords | `lib/site.ts` |
+| Products and categories | `lib/catalog.ts` |
+| FAQ questions (also published as FAQ rich results) | `lib/faq.ts` |
+| Colours and fonts | `app/globals.css` (`@theme`) and `app/layout.tsx` |
+| Product page template | `app/products/[handle]/` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Add a product
 
-## Learn More
+1. Put its photos (transparent PNG, square) in `public/images/`.
+2. Add an entry to `PRODUCTS` in `lib/catalog.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+It then shows up on the home page, its category page, `/shop`, the sitemap and gets its own
+`/products/<handle>` page with Product structured data. Give the other colour of the same garment
+the same `style` value and the colour switcher links them.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## SEO built in
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Per-page titles, descriptions and canonical URLs on `rsancdeadz.com`
+- Open Graph and Twitter cards, plus a generated share image (`app/opengraph-image.tsx`)
+- JSON-LD: ClothingStore, WebSite, Product with MYR offers, BreadcrumbList, CollectionPage, FAQPage
+- `sitemap.xml` (with product images), `robots.txt`, web manifest
