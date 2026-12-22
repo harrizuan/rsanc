@@ -22,9 +22,9 @@ export function FaqList({ faqs, withSchema = true }: { faqs: (Faq & { id?: strin
       <div className="border-t border-line">
         {faqs.map((f) => (
           <details key={f.q} id={f.id} className="group scroll-mt-28 border-b border-line">
-            <summary className="flex items-center justify-between gap-6 py-5 text-lg font-medium transition-colors hover:text-neon">
+            <summary className="flex items-center justify-between gap-6 py-5 font-display text-2xl uppercase tracking-wide transition-colors hover:text-neon md:text-3xl">
               {f.q}
-              <PlusIcon className="size-4 shrink-0 transition-transform duration-200 group-open:rotate-45" />
+              <PlusIcon className="size-5 shrink-0 text-neon transition-transform duration-200 group-open:rotate-45" />
             </summary>
             <p className="max-w-2xl pb-6 leading-relaxed text-haze">{f.a}</p>
           </details>

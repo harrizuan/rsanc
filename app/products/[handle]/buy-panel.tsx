@@ -35,15 +35,15 @@ export function BuyPanel({ sizes, defaultSize, inStock, messageParts, stickyLabe
   return (
     <>
       <fieldset className="mt-8">
-        <legend className="mb-3 text-sm text-haze">
+        <legend className="mb-3 font-display text-base uppercase tracking-widest text-haze">
           Size: <span className="text-bone">{size}</span>
         </legend>
         <div className="flex flex-wrap gap-3">
           {sizes.map((s) => (
             <label
               key={s}
-              className={`grid h-12 min-w-14 cursor-pointer place-items-center border px-4 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-neon ${
-                s === size ? "border-neon bg-neon/10 text-bone" : "border-line text-haze hover:border-bone hover:text-bone"
+              className={`grid h-14 min-w-14 cursor-pointer place-items-center border-2 px-4 font-display text-xl uppercase transition-transform has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-neon ${
+                s === size ? "-rotate-3 border-neon bg-neon text-ink" : "border-line text-haze hover:-rotate-2 hover:border-bone hover:text-bone"
               }`}
             >
               <input
@@ -66,7 +66,8 @@ export function BuyPanel({ sizes, defaultSize, inStock, messageParts, stickyLabe
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 flex h-16 w-full items-center justify-center gap-3 bg-neon text-lg font-medium text-ink transition-colors hover:bg-bone"
+          data-cursor="cop"
+          className="mt-6 flex h-16 w-full items-center justify-center gap-3 bg-neon font-display text-2xl uppercase tracking-wider text-ink shadow-[6px_6px_0_var(--color-bruise)] transition-transform hover:-translate-y-1 hover:-rotate-1"
         >
           <WhatsAppIcon /> {label}
         </a>
@@ -90,7 +91,7 @@ export function BuyPanel({ sizes, defaultSize, inStock, messageParts, stickyLabe
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={showSticky ? 0 : -1}
-              className="flex h-12 shrink-0 items-center gap-2 bg-neon px-5 font-medium text-ink"
+              className="flex h-12 shrink-0 items-center gap-2 bg-neon px-5 font-display text-lg uppercase tracking-wider text-ink"
             >
               <WhatsAppIcon className="size-4" /> {multi ? `Order ${size}` : "Order"}
             </a>

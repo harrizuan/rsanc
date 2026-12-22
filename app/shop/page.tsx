@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function ShopPage() {
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-8 md:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pt-8 md:px-8">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -40,19 +40,28 @@ export default function ShopPage() {
         }}
       />
       <Breadcrumbs items={[{ name: "Shop all", href: "/shop" }]} />
-      <header className="mb-10 mt-8 border-b border-line pb-8">
-        <h1 className="font-display text-6xl uppercase leading-none md:text-8xl">Shop all</h1>
-        <p className="mt-4 max-w-lg text-haze">The whole SS1 drop. Every piece RM 120, ordered on WhatsApp.</p>
+      <header className="relative mb-12 mt-6 border-b border-line pb-10">
+        <h1 className="font-display text-[clamp(4.5rem,17vw,15rem)] uppercase leading-[0.8]">
+          Shop <span className="block text-outline">everything</span>
+        </h1>
+        <p
+          aria-hidden="true"
+          className="absolute right-0 top-[30%] font-scrawl text-[clamp(2.5rem,7vw,6rem)] leading-none text-neon"
+          style={{ transform: "rotate(-8deg)" }}
+        >
+          SS1
+        </p>
+        <p className="mt-6 max-w-lg text-haze">The whole SS1 drop. Every piece RM 120, ordered on WhatsApp.</p>
       </header>
 
       <div className="space-y-20">
         {CATEGORIES.map((c) => (
           <section key={c.slug} aria-labelledby={`cat-${c.slug}`}>
             <div className="mb-6 flex items-end justify-between gap-4">
-              <h2 id={`cat-${c.slug}`} className="font-display text-4xl uppercase md:text-5xl">
+              <h2 id={`cat-${c.slug}`} className="font-display text-5xl uppercase leading-none md:text-7xl">
                 {c.heading}
               </h2>
-              <Link href={`/${c.slug}`} className="pb-1 text-sm underline underline-offset-4 hover:text-neon">
+              <Link href={`/${c.slug}`} className="pb-1 font-display text-lg uppercase tracking-widest underline decoration-neon decoration-2 underline-offset-8 hover:text-neon">
                 View {c.name.toLowerCase()}
               </Link>
             </div>

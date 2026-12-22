@@ -19,11 +19,13 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-8 md:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pt-8 md:px-8">
       <Breadcrumbs items={[{ name: "About", href: "/about" }]} />
       <div className="mt-8 grid items-start gap-12 lg:grid-cols-2">
         <div>
-          <h1 className="font-display text-6xl uppercase leading-[0.9] md:text-8xl">About RSANC DEADZ</h1>
+          <h1 className="font-display text-[clamp(4rem,10vw,9rem)] uppercase leading-[0.82]">
+            About <span className="block text-outline">RSANC DEADZ</span>
+          </h1>
           <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-haze">
             <p>
               RSANC DEADZ is a streetwear label from Malaysia. We make trucker caps and oversized tees and release them
@@ -42,7 +44,7 @@ export default function AboutPage() {
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
               href="/shop"
-              className="inline-flex h-14 items-center bg-neon px-8 font-medium text-ink transition-colors hover:bg-bone"
+              className="inline-flex h-14 items-center bg-neon px-8 font-display text-xl uppercase tracking-wider text-ink shadow-[6px_6px_0_var(--color-bruise)] transition-transform hover:-translate-y-1"
             >
               Shop the SS1 drop
             </Link>
@@ -50,20 +52,20 @@ export default function AboutPage() {
               href={SITE.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-14 items-center gap-3 border border-bone/30 px-8 font-medium transition-colors hover:border-bone"
+              className="inline-flex h-14 items-center gap-3 border-2 border-bone px-8 font-display text-xl uppercase tracking-wider transition-colors hover:border-neon hover:text-neon"
             >
               <InstagramIcon /> {SITE.instagramHandle}
             </a>
           </div>
         </div>
-        <div className="grain relative aspect-square overflow-hidden bg-stage">
+        <div className="relative aspect-square bg-stage" style={{ transform: "rotate(2deg)" }}>
           <Image
-            src="/images/logo.png"
+            src="/images/logo-neon.png"
             alt="RSANC DEADZ neon logo"
             fill
             priority
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-contain p-[6%] mix-blend-screen"
+            className="neon object-contain p-[8%]"
           />
         </div>
       </div>

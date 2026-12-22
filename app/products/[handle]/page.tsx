@@ -14,6 +14,7 @@ import { SITE, absoluteUrl } from "@/lib/site";
 import { Breadcrumbs } from "../../components/breadcrumbs";
 import { JsonLd } from "../../components/json-ld";
 import { ProductGrid } from "../../components/product-card";
+import { CrossTape, Sticker } from "../../components/zine";
 import { BuyPanel } from "./buy-panel";
 import { Gallery } from "./gallery";
 
@@ -86,7 +87,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-8 md:px-8">
+    <div className="mx-auto max-w-[90rem] px-4 pt-8 md:px-8">
       <JsonLd data={productLd} />
       <Breadcrumbs
         items={[
@@ -96,22 +97,29 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
       />
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14">
-        <Gallery images={product.images} />
+        <Gallery images={product.images} colour={product.colour} />
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Link href={`/${category.slug}`} className="text-sm text-haze hover:text-bone">
-            {product.drop} {category.name.toLowerCase()}
+          <Link href={`/${category.slug}`} className="font-display text-base uppercase tracking-widest text-haze hover:text-neon">
+            {product.drop} / {category.name}
           </Link>
-          <h1 className="mt-2 font-display text-5xl uppercase leading-[0.95] md:text-6xl">
+          <h1 className="mt-2 font-display text-6xl uppercase leading-[0.88] md:text-7xl">
             {product.name}
-            <span className="mt-1 block text-haze">{product.colour}</span>
+            <span
+              className="mt-1 block w-fit font-scrawl text-5xl normal-case leading-tight text-neon md:text-6xl"
+              style={{ transform: "rotate(-4deg)" }}
+            >
+              {product.colour.toLowerCase()}
+            </span>
           </h1>
-          <p className="mt-5 text-2xl font-medium">{formatPrice(product.price)}</p>
-          <p className="mt-5 leading-relaxed text-haze">{product.summary}</p>
+          <Sticker tone="paper" rotate={-5} className="mt-6 text-4xl">
+            {formatPrice(product.price)}
+          </Sticker>
+          <p className="mt-6 leading-relaxed text-haze">{product.summary}</p>
 
           {options.length > 1 && (
             <fieldset className="mt-8">
-              <legend className="mb-3 text-sm text-haze">
+              <legend className="mb-3 font-display text-base uppercase tracking-widest text-haze">
                 Colour: <span className="text-bone">{product.colour}</span>
               </legend>
               <div className="flex gap-3">
@@ -123,7 +131,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
                       href={`/products/${o.handle}`}
                       aria-current={current ? "page" : undefined}
                       aria-label={`${o.colour}${current ? " (selected)" : ""}`}
-                      className={`flex h-12 items-center gap-3 border px-4 text-sm transition-colors ${
+                      className={`flex h-12 items-center gap-3 border-2 px-4 font-display text-lg uppercase tracking-wider transition-colors ${
                         current ? "border-neon text-bone" : "border-line text-haze hover:border-bone hover:text-bone"
                       }`}
                     >
@@ -154,7 +162,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
           />
 
           <div className="mt-10 border-t border-line pt-6">
-            <h2 className="text-sm font-medium">Details</h2>
+            <h2 className="font-display text-xl uppercase tracking-wider">Details</h2>
             <ul className="mt-3 space-y-2 text-haze">
               {product.details.map((d) => (
                 <li key={d} className="flex gap-3">
@@ -166,7 +174,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
           </div>
 
           <div className="mt-8 border-t border-line pt-6 text-sm leading-relaxed text-haze">
-            <h2 className="font-medium text-bone">Ordering and delivery</h2>
+            <h2 className="font-display text-xl uppercase tracking-wider text-bone">How to cop</h2>
             <p className="mt-3">
               Tapping the button opens WhatsApp with your order written out. We confirm stock, payment and delivery to
               your address in the chat. Nothing is charged on this website.{" "}
@@ -178,9 +186,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
         </div>
       </div>
 
-      <section aria-labelledby="pairs" className="mt-24">
-        <h2 id="pairs" className="mb-8 font-display text-4xl uppercase md:text-5xl">
-          Complete the fit
+      <div className="-mx-4 mt-16 md:-mx-8">
+        <CrossTape a={["Complete the fit", "Deadz?", "SS1"]} b={["Made in RSANC", "RM 120", "Cop on WhatsApp"]} />
+      </div>
+      <section aria-labelledby="pairs">
+        <h2 id="pairs" className="mb-8 font-display text-6xl uppercase leading-none md:text-8xl">
+          Complete <span className="text-outline">the fit</span>
         </h2>
         <ProductGrid products={pairsWith(product)} />
       </section>

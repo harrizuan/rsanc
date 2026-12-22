@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Space_Grotesk } from "next/font/google";
+import { Anton, Sedgwick_Ave_Display, Space_Grotesk } from "next/font/google";
 import { SITE, absoluteUrl } from "@/lib/site";
+import { Cursor } from "./components/cursor";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
 import { JsonLd } from "./components/json-ld";
@@ -10,6 +11,13 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const scrawl = Sedgwick_Ave_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-sedgwick",
   display: "swap",
 });
 
@@ -101,7 +109,7 @@ const organizationLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-MY" className={`${spaceGrotesk.variable} ${anton.variable}`}>
+    <html lang="en-MY" className={`${spaceGrotesk.variable} ${anton.variable} ${scrawl.variable}`}>
       <body className="bg-ink font-sans text-bone">
         <a
           href="#main"
@@ -115,6 +123,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <div aria-hidden="true" className="scanlines" />
+        <div aria-hidden="true" className="film" />
+        <Cursor />
       </body>
     </html>
   );
