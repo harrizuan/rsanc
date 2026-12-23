@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { Breadcrumbs } from "../components/breadcrumbs";
+import { DeadzStack } from "../components/deadz";
 import { InstagramIcon } from "../components/icons";
+import { Vinyl } from "../components/record";
 
 const title = "About RSANC DEADZ, Streetwear from Malaysia";
 const description =
@@ -58,15 +60,17 @@ export default function AboutPage() {
             </a>
           </div>
         </div>
-        <div className="relative aspect-square bg-stage" style={{ transform: "rotate(2deg)" }}>
-          <Image
-            src="/images/logo-neon.png"
-            alt="RSANC DEADZ neon logo"
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="neon object-contain p-[8%]"
-          />
+        <div className="relative mt-[12%] lg:mr-[6%]" style={{ transform: "rotate(2deg)" }}>
+          <div aria-hidden="true" className="absolute inset-x-[4%] -top-[16%]">
+            <Vinyl platter="any" colour="#2747d6" />
+          </div>
+          <div className="relative aspect-square overflow-hidden bg-neon text-ink">
+            <DeadzStack live className="absolute inset-[6%] !w-[88%]" />
+            <span className="sleeve-wear absolute inset-0" />
+          </div>
+          <div className="absolute -bottom-20 left-0 w-[38%] bg-ink p-4 ring-2 ring-neon" style={{ transform: "rotate(-7deg)" }}>
+            <Image src="/images/logo-neon.png" alt="RSANC DEADZ neon logo" width={496} height={282} sizes="25vw" className="h-auto w-full" />
+          </div>
         </div>
       </div>
     </div>

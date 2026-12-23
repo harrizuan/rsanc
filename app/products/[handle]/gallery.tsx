@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { ProductImage } from "@/lib/catalog";
-import { Tape } from "../../components/zine";
 
-export function Gallery({ images, colour }: { images: ProductImage[]; colour: string }) {
+export function Gallery({ images, art, vinyl }: { images: ProductImage[]; art: ReactNode; vinyl: ReactNode }) {
   const [index, setIndex] = useState(0);
   const current = images[index];
 
@@ -29,15 +28,9 @@ export function Gallery({ images, colour }: { images: ProductImage[]; colour: st
         ))}
       </div>
 
-      <div className="group relative aspect-square w-full bg-stage" role="tabpanel" data-cursor="zoom">
-        <Tape className="left-0 -top-2" rotate={-20} />
-        <Tape className="right-0 -top-2" rotate={18} />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 grid select-none place-items-center overflow-hidden font-display text-[28vw] uppercase leading-none text-transparent [-webkit-text-stroke:1px_var(--color-line)] lg:text-[16vw]"
-        >
-          {colour}
-        </span>
+      <div className="relative aspect-square w-full" role="tabpanel" data-cursor="zoom">
+        {vinyl}
+        {art}
         <Image
           key={current.src}
           src={current.src}

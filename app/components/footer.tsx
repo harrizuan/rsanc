@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/catalog";
 import { SITE, whatsappLink } from "@/lib/site";
+import { DeadzLine } from "./deadz";
 import { DropAlert } from "./drop-alert";
 import { InstagramIcon, WhatsAppIcon } from "./icons";
 
@@ -59,12 +60,9 @@ export function Footer() {
         </FooterList>
       </div>
 
-      <p
-        aria-hidden="true"
-        className="select-none overflow-hidden whitespace-nowrap px-2 text-center font-display text-[33vw] uppercase leading-[0.78] tracking-tight text-outline"
-      >
-        RSANC
-      </p>
+      <div className="px-3 pb-6 pt-4 text-neon md:px-8">
+        <DeadzLine row={2} beat="kick" className="[--punch:0.02]" />
+      </div>
 
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs uppercase tracking-widest text-haze md:px-8">

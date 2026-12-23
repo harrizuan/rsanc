@@ -47,16 +47,12 @@ export function CategoryPage({ slug }: { slug: CategorySlug }) {
           {c.heading.split(" ")[0]}
           <span className="block text-outline">{c.heading.split(" ").slice(1).join(" ")}</span>
         </h1>
-        <p
-          aria-hidden="true"
-          className="absolute right-0 top-[38%] font-scrawl text-[clamp(2.5rem,7vw,6rem)] leading-none text-neon"
-          style={{ transform: "rotate(-8deg)" }}
-        >
-          {c.slug === "headwear" ? "lid szn" : "deadz?"}
-        </p>
+        <Sticker rotate={-8} className="absolute right-0 top-[8%] text-[clamp(1.75rem,6vw,5rem)]">
+          Side {c.side}
+        </Sticker>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <p className="max-w-lg text-haze">{c.intro}</p>
-          <Sticker tone="neon" rotate={4} className="text-xl">
+          <Sticker tone="bruise" rotate={4} className="text-xl">
             {products.length} styles
           </Sticker>
         </div>

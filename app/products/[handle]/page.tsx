@@ -10,10 +10,13 @@ import {
   pairsWith,
   productTitle,
 } from "@/lib/catalog";
+import { BEATS } from "@/lib/beats";
 import { SITE, absoluteUrl } from "@/lib/site";
 import { Breadcrumbs } from "../../components/breadcrumbs";
 import { JsonLd } from "../../components/json-ld";
 import { ProductGrid } from "../../components/product-card";
+import { BeatButton, SleeveVinyl } from "../../components/record";
+import { SleeveArt } from "../../components/sleeve";
 import { CrossTape, Sticker } from "../../components/zine";
 import { BuyPanel } from "./buy-panel";
 import { Gallery } from "./gallery";
@@ -97,11 +100,17 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
       />
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14">
-        <Gallery images={product.images} colour={product.colour} />
+        <div className="group relative pt-[9%]">
+          <Gallery
+            images={product.images}
+            art={<SleeveArt product={product} />}
+            vinyl={<SleeveVinyl track={product.handle} colour={product.vinyl} />}
+          />
+        </div>
 
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:sticky lg:top-36 lg:self-start">
           <Link href={`/${category.slug}`} className="font-display text-base uppercase tracking-widest text-haze hover:text-neon">
-            {product.drop} / {category.name}
+            {product.drop} side {category.side} / {category.name}
           </Link>
           <h1 className="mt-2 font-display text-6xl uppercase leading-[0.88] md:text-7xl">
             {product.name}
@@ -115,6 +124,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
           <Sticker tone="paper" rotate={-5} className="mt-6 text-4xl">
             {formatPrice(product.price)}
           </Sticker>
+          <div className="mt-8 flex items-center gap-4 bg-stage p-3">
+            <BeatButton track={product.handle} name={productTitle(product)} className="size-14 shrink-0 !bg-neon !text-ink" />
+            <p className="font-display text-xl uppercase leading-tight tracking-wide">
+              Hear this one
+              <span className="block font-sans text-sm normal-case tracking-normal text-haze">
+                {BEATS[product.handle].bpm} BPM, made for the {product.colour.toLowerCase()} {category.noun}
+              </span>
+            </p>
+          </div>
           <p className="mt-6 leading-relaxed text-haze">{product.summary}</p>
 
           {options.length > 1 && (
@@ -190,7 +208,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
         <CrossTape a={["Complete the fit", "Deadz?", "SS1"]} b={["Made in RSANC", "RM 120", "Cop on WhatsApp"]} />
       </div>
       <section aria-labelledby="pairs">
-        <h2 id="pairs" className="mb-8 font-display text-6xl uppercase leading-none md:text-8xl">
+        <h2 id="pairs" className="mb-4 font-display text-6xl uppercase leading-none md:text-8xl">
           Complete <span className="text-outline">the fit</span>
         </h2>
         <ProductGrid products={pairsWith(product)} />

@@ -17,6 +17,8 @@ export type Category = {
   intro: string;
   /** Singular noun used in WhatsApp messages. */
   noun: string;
+  /** The drop is laid out like a record. */
+  side: "A" | "B";
 };
 
 export type ProductImage = { src: string; alt: string };
@@ -35,6 +37,10 @@ export type Product = {
   summary: string;
   details: string[];
   images: ProductImage[];
+  /** Record sleeve colour. Its beat lives in lib/beats.ts under the same handle. */
+  sleeve: string;
+  /** Colour of the record inside it. */
+  vinyl: string;
   inStock: boolean;
 };
 
@@ -47,6 +53,7 @@ export const CATEGORIES: Category[] = [
       "RSANC DEADZ trucker caps made in Malaysia. Embroidered patches, structured front panel, mesh back and snapback closure. RM 120, order on WhatsApp.",
     intro: "Embroidered trucker caps with a mesh back and a snapback that fits most heads.",
     noun: "trucker cap",
+    side: "A",
   },
   {
     slug: "t-shirts",
@@ -56,6 +63,7 @@ export const CATEGORIES: Category[] = [
       "RSANC DEADZ oversized graphic tees from Malaysia. Heavyweight cotton, dropped shoulders, back prints. Sizes S to XL, RM 120, order on WhatsApp.",
     intro: "Heavyweight oversized tees with the print on the back. Sizes S to XL.",
     noun: "tee",
+    side: "B",
   },
 ];
 
@@ -92,6 +100,8 @@ export const PRODUCTS: Product[] = [
       { src: "/images/cap-angle.png", alt: "Black R Sanc trucker cap, three-quarter angle view" },
       { src: "/images/cap-side.png", alt: "Black R Sanc trucker cap, side view showing the mesh back" },
     ],
+    sleeve: "#ece4d2",
+    vinyl: "#ff3fd2",
     inStock: true,
   },
   {
@@ -112,6 +122,8 @@ export const PRODUCTS: Product[] = [
       { src: "/images/cap-white-angle.png", alt: "White R Sanc trucker cap, three-quarter angle view" },
       { src: "/images/cap-white-back.png", alt: "White R Sanc trucker cap, back view showing the snapback" },
     ],
+    sleeve: "#2747d6",
+    vinyl: "#ece4d2",
     inStock: true,
   },
   {
@@ -131,6 +143,8 @@ export const PRODUCTS: Product[] = [
       { src: "/images/tshirt-black-made.png", alt: "Black R Sanc oversized tee, back with the Made in RSANC print" },
       { src: "/images/tshirt-black-deadz.png", alt: "Black R Sanc oversized tee, back with the purple DEADZ DEADZ DEADZ print" },
     ],
+    sleeve: "#ff3fd2",
+    vinyl: "#7a1fd1",
     inStock: true,
   },
   {
@@ -150,6 +164,8 @@ export const PRODUCTS: Product[] = [
       { src: "/images/tshirt-white-made.png", alt: "White R Sanc oversized tee, back with the Made in RSANC print" },
       { src: "/images/tshirt-white-deadz.png", alt: "White R Sanc oversized tee, back with the DEADZ print" },
     ],
+    sleeve: "#7a1fd1",
+    vinyl: "#b9f27c",
     inStock: true,
   },
 ];

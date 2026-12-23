@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 import { SITE, whatsappLink } from "@/lib/site";
 import { InstagramIcon, MenuIcon, WhatsAppIcon } from "./icons";
 import { Scramble } from "./scramble";
-import { Ticker } from "./zine";
+import { DeadzLine } from "./deadz";
+import { Player } from "./player";
 
 const NAV = [
   { label: "Shop all", href: "/shop" },
@@ -16,8 +17,6 @@ const NAV = [
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
 ];
-
-const TICKER = ["SS1 out now", "RM 120", "Order on WhatsApp", "Deadz?", "Made in RSANC", "Malaysia"];
 
 export function Header() {
   const pathname = usePathname();
@@ -44,9 +43,8 @@ export function Header() {
   return (
     <>
       <p className="sr-only">SS1 is out now. Every piece RM 120, ordered on WhatsApp.</p>
-      <Ticker items={TICKER} className="py-1.5 [&_span]:text-sm md:[&_span]:text-base" speed={40} />
-
-      <header className="sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-line bg-ink">
+        <Player />
         <div className="mx-auto grid h-16 max-w-[90rem] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:h-20 md:px-8">
           <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
             {NAV.map((item) => {
@@ -111,7 +109,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Lives outside <header>: its backdrop blur would trap a fixed child. */}
+      {/* Lives outside <header> so it can cover the player too. */}
       <div
         id="mobile-menu"
         hidden={!open}
@@ -143,9 +141,7 @@ export function Header() {
             );
           })}
         </nav>
-        <p className="px-4 pt-8 font-scrawl text-4xl text-neon md:px-8" style={{ transform: "rotate(-4deg)" }}>
-          deadz?
-        </p>
+        <DeadzLine row={2} className="mx-4 mt-8 max-w-60 text-neon md:mx-8" />
         <div className="flex items-center gap-3 px-4 py-8 text-haze md:px-8">
           <InstagramIcon />
           <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
