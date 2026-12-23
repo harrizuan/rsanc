@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getCategory, productTitle, productsIn, type CategorySlug } from "@/lib/catalog";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, social } from "@/lib/site";
 import { Breadcrumbs } from "./breadcrumbs";
 import { JsonLd } from "./json-ld";
 import { ProductGrid } from "./product-card";
@@ -13,8 +13,7 @@ export function categoryMetadata(slug: CategorySlug): Metadata {
     title,
     description: c.description,
     alternates: { canonical: `/${c.slug}` },
-    openGraph: { title, description: c.description, url: `/${c.slug}` },
-    twitter: { title, description: c.description },
+    ...social(title, c.description, `/${c.slug}`),
   };
 }
 

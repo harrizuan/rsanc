@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES, PRODUCTS, productTitle, productsIn } from "@/lib/catalog";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, social } from "@/lib/site";
 import { Breadcrumbs } from "../components/breadcrumbs";
 import { JsonLd } from "../components/json-ld";
 import { DeadzStack } from "../components/deadz";
@@ -16,8 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/shop" },
-  openGraph: { title, description, url: "/shop" },
-  twitter: { title, description },
+  ...social(title, description, "/shop"),
 };
 
 export default function ShopPage() {

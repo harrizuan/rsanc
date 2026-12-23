@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FAQS } from "@/lib/faq";
-import { SITE, whatsappLink } from "@/lib/site";
+import { SITE, social, whatsappLink } from "@/lib/site";
 import { Breadcrumbs } from "../components/breadcrumbs";
 import { FaqList } from "../components/faq-list";
 import { WhatsAppIcon } from "../components/icons";
@@ -13,8 +13,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/faq" },
-  openGraph: { title, description, url: "/faq" },
-  twitter: { title, description },
+  ...social(title, description, "/faq"),
 };
 
 // Anchors used by footer links.

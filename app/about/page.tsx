@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE, social } from "@/lib/site";
 import { Breadcrumbs } from "../components/breadcrumbs";
 import { DeadzStack } from "../components/deadz";
 import { InstagramIcon } from "../components/icons";
@@ -15,8 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/about" },
-  openGraph: { title, description, url: "/about" },
-  twitter: { title, description },
+  ...social(title, description, "/about"),
 };
 
 export default function AboutPage() {

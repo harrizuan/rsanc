@@ -31,21 +31,22 @@ export async function generateMetadata({ params }: PageProps<"/products/[handle]
   const { handle } = await params;
   const p = getProduct(handle);
   if (!p) return {};
-  const title = `${productTitle(p)} | ${formatPrice(p.price)}`;
-  const description = `${p.summary} ${formatPrice(p.price)}, made in Malaysia. Order on WhatsApp.`;
+  // Leads with what people search for, then the product's own name.
+  const kind = p.category === "t-shirts" ? "Oversized Tee" : "Trucker Cap";
+  const title = `${p.colour} ${kind}: ${p.name} | ${formatPrice(p.price)}`;
+  const pitch =
+    p.category === "t-shirts"
+      ? `${p.colour} oversized heavyweight tee with back print, sizes S to XL.`
+      : `${p.colour} embroidered trucker cap with mesh back and snapback.`;
+  const description = `${pitch} ${productTitle(p)} by Malaysian label ${SITE.name}, ${formatPrice(p.price)}. Order on WhatsApp.`;
   const url = `/products/${p.handle}`;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      url,
-      images: p.images.map((img) => ({ url: img.src, width: 500, height: 500, alt: img.alt })),
-    },
-    twitter: { card: "summary_large_image", title, description, images: [p.images[0].src] },
+    // The share image comes from opengraph-image.tsx next to this file.
+    openGraph: { type: "website", siteName: SITE.name, locale: SITE.locale, title, description, url },
+    twitter: { card: "summary_large_image", title, description },
     other: {
       "product:price:amount": String(p.price),
       "product:price:currency": SITE.currency,

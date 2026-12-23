@@ -11,7 +11,7 @@ export const SITE = {
   currency: "MYR",
   tagline: "Streetwear from Malaysia",
   description:
-    "RSANC DEADZ is a Malaysian streetwear label. Shop the SS1 drop: embroidered trucker caps and oversized graphic tees, RM 120 each, ordered straight through WhatsApp.",
+    "RSANC DEADZ is a Malaysian streetwear label. Shop the SS1 drop: embroidered trucker caps and oversized graphic tees, RM 120 each. Order on WhatsApp.",
   whatsapp: "60109513908", // +60 10-951 3908
   whatsappDisplay: "+60 10-951 3908",
   instagram: "https://www.instagram.com/yvesrsanc",
@@ -39,4 +39,16 @@ export function absoluteUrl(path = "/") {
 /** Builds a wa.me link with a ready-to-send message. */
 export function whatsappLink(message: string) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Link-preview tags for a page. A page that sets its own openGraph replaces
+ * the layout's, image included, so the share image has to be named here.
+ */
+export function social(title: string, description: string, url: string) {
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE.name}, ${SITE.tagline}` }];
+  return {
+    openGraph: { type: "website" as const, siteName: SITE.name, locale: SITE.locale, title, description, url, images },
+    twitter: { card: "summary_large_image" as const, title, description, images },
+  };
 }
